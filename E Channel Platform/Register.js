@@ -135,7 +135,7 @@ const Register = () => {
         setErrors(formErrors); // Ensure errors are updated before returning
 
 
-        if (formData.email && !/^[a-zA-Z0-9._%+-]+@gmail\.com$/.test(formData.email)) {
+        if (formData.email && !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(formData.email)) {
             formErrors.email = 'Invalid Email address';
         }
         return formErrors;
@@ -180,7 +180,7 @@ const Register = () => {
             <div className="navbar">
                 <div className="navbar-container">
                     <Link to="/" className="navbar-brand">
-                        <img src="C:\Picture1.png" alt="E Channel" className="navbar-logo" />
+                        <img src="/icon.svg" width="32" alt="" /> E Channel
                     </Link>
                     <div className="navbar-links">
                         <button onClick={() => navigate("/Register")} className="nav-btn1">Sign Up</button>
@@ -200,7 +200,7 @@ const Register = () => {
                 </div>
                 <div className="right-section">
                     <form onSubmit={handleSubmit} className="register-form">
-                        <div className="form-grid">
+                        <small>Demo only. Use fictional details and a test password.</small><div className="form-grid">
                             <div className="form-column">
                                 {['name', 'age', 'gender', 'email'].map((field) => (
                                     <div className="input-group" key={field}>

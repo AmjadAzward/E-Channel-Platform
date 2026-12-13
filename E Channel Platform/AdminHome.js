@@ -39,13 +39,13 @@ const LoginPage = () => {
         }
     ];
 
-    const [currentSlide, setCurrentSlide] = useState(0);
+    const [currentSlide, setCurrentSlide] = useState(2);
 
     // Auto slide change every 2 seconds
     useEffect(() => {
         const interval = setInterval(() => {
             setCurrentSlide((prevSlide) => (prevSlide + 1) % slides.length);
-        }, 2000);
+        }, 5000);
         return () => clearInterval(interval);
     }, []);
 

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import ViewDoctor from "./ViewDoctor"; // Import the ViewDoctor component
+import ViewDoctor from "./Viewdocs"; // Import the ViewDoctor component
 import Swal from 'sweetalert2'; 
 
 import "./AdminHome.css";
@@ -38,28 +38,30 @@ const LoginPage = () => {
         }
     };
     // List of images and corresponding quotes
+
     const slides = [
         {
-            image: "url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRU4NzhTx7aNDcS1t4tI85QbLkdQTmalG64Atc83iwCBPGUjFV3C87FFBQpFoq-wW6y_VU&usqp=CAU)",
+            image: "url(https://media.istockphoto.com/id/1319031310/photo/doctor-writing-a-medical-prescription.jpg?s=612x612&w=0&k=20&c=DWZGM8lBb5Bun7cbxhKT1ruVxRC_itvFzA9jxgoA0N8=)",
             quote: "Your health is our priority."
         },
         {
-            image: "url('/images/pic02.webp')",
+            image: "url(https://media.istockphoto.com/id/1460099874/photo/nurse-checking-on-a-patient.jpg?s=612x612&w=0&k=20&c=Nc1xxXBioaZDooQynLqPAcSAI5TPtBPd89D5XfwTCy0=)",
             quote: "Quality care for every patient."
         },
         {
-            image: "url('/images/pic03.webp')",
+            image: "url('https://www.shutterstock.com/image-illustration/top-view-medical-stethoscope-icon-260nw-2075382679.jpg')",
             quote: "Trust, care, and excellence in healthcare."
         }
     ];
 
-    const [currentSlide, setCurrentSlide] = useState(0);
+
+    const [currentSlide, setCurrentSlide] = useState(2);
 
     // Auto slide change every 2 seconds
     useEffect(() => {
         const interval = setInterval(() => {
             setCurrentSlide((prevSlide) => (prevSlide + 1) % slides.length);
-        }, 2000);
+        }, 5000);
         return () => clearInterval(interval);
     }, []);
 
@@ -70,7 +72,7 @@ const LoginPage = () => {
             {/* Navbar with Logo, Search Bar, and Buttons */}
             <div className="top-section" style={{ backgroundImage: slides[currentSlide].image }}>
                 <nav className="navbar">
-                    <h2 className="logo" onClick={() => navigate("/AdminHome")}>APELLO</h2>
+                    <h2 className="logo" onClick={() => navigate("/patient-interface")}>APELLO</h2>
                     
                     <div className="nav-buttons">
 

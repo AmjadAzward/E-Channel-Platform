@@ -13,7 +13,7 @@ const Register = () => {
         gender: '',
         contactNumber: '',
         email: '',
-        username: localStorage.getItem('username') || '',
+        username: sessionStorage.getItem('username') || '',
         password: '',
     });
     const [errors, setErrors] = useState({});
@@ -27,7 +27,7 @@ const Register = () => {
     const [originalData, setOriginalData] = useState({});
 
     useEffect(() => {
-        const storedUsername = localStorage.getItem('username');
+        const storedUsername = sessionStorage.getItem('username');
         if (storedUsername) {
             axios.get(`http://localhost:8084/patient-details/patients/users/${storedUsername}`)
                 .then(response => {
@@ -36,7 +36,7 @@ const Register = () => {
                 })
                 .catch(error => console.error("Error fetching patient data!", error));
         } else {
-            console.error("Username is not available in localStorage.");
+            console.error("Username is not available in sessionStorage.");
         }
     }, []);
 
@@ -52,7 +52,7 @@ const Register = () => {
         if (!formData.email) newErrors.email = "Email is required!";
         if (!formData.contactNumber) newErrors.contactNumber = "Contact number is required!";
         if (!formData.username) newErrors.username = "Username is required!";
-        if (!formData.password) newErrors.password = "Password is required!";
+
 
         if (formData.contactNumber && !contactNumberPattern.test(formData.contactNumber)) {
             newErrors.contactNumber = "Contact number must be exactly 10 digits!";
@@ -101,7 +101,7 @@ const Register = () => {
             }
 
             await axios.put(`http://localhost:8084/patient-details/patients/${patientId}`, formData);
-            Swal.fire("User account updated successfully!");
+            sessionStorage.username = formData.username; setOriginalData(formData); setIsEditable(false); Swal.fire("User account updated successfully!");
             navigate('/UserAccount');
         } catch (error) {
             console.error("Failed to update patient:", error);
@@ -126,7 +126,7 @@ const Register = () => {
             confirmButtonText: "Yes, Logout!",
         }).then((result) => {
             if (result.isConfirmed) {
-                localStorage.removeItem('username');
+                sessionStorage.removeItem('username');
                 navigate("/");
             }
         });
@@ -142,9 +142,9 @@ const Register = () => {
         <div className="register-page">
             <div className="navbar4">
                 <div className="navbar-container5">
-                    <h2 className="logo" onClick={() => navigate("/AdminHome")}>APELLO</h2>
+                    <h2 className="logo" onClick={() => navigate("/patient-interface")}>APELLO</h2>
                     <div className="nav-buttons">
-                        <button onClick={() => navigate("/appointment")} className="nav-btn5">My Appointments</button>
+                        <button onClick={() => navigate("/MyAppointments")} className="nav-btn5">My Appointments</button>
                         <button onClick={() => navigate("/UserAccount")} className="nav-btn5">My Profile</button>
                         <button onClick={handleLogout} className="nav-btn5">Logout</button>
                     </div>

@@ -1,10 +1,9 @@
 import React from "react";
 import { Link, useNavigate } from "react-router-dom";
-import "./Navbar.css";
+
 import Swal from 'sweetalert2';
 import DoctorList from "./DoctorList"; // Import the DoctorList component
 import Patient from "./Patient"
-import ScheduleNav from "./schedulenav";
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -31,7 +30,7 @@ const Navbar = () => {
         <nav className="bg-blue-600 p-4 text-white">
           <div className="navbar-container">
             <Link to="/AdminHome" className="navbar-brand">
-              <img src="C:/Picture1.png" alt="E Channel" className="navbar-logo w-16" />
+              <img src="/icon.svg" width="32" alt="" /> E Channel
             </Link>
 
             <div className="ex">

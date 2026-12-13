@@ -1,0 +1,27 @@
+{
+  "name": "e-channel-platform",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AmjadAzward/E-Channel-Platform.git"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/AmjadAzward/E-Channel-Platform/issues"
+  },
+  "homepage": "https://github.com/AmjadAzward/E-Channel-Platform#readme",
+  "dependencies": {
+    "axios": "^1.22.0",
+    "bootstrap": "^5.3.9",
+    "esbuild": "^0.28.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.6",
+    "sweetalert2": "^11.26.27"
+  }
+}

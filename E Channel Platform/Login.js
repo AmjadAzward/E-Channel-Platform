@@ -45,7 +45,7 @@ const handleSubmit = async (e) => {
 
         if (formData.username === "ADMIN" && formData.password === "ADMIN123") {
             Swal.fire('Login Successful', 'You have logged in successfully as ADMIN!', 'success');
-            navigate('/AdminHome'); 
+            sessionStorage.setItem('username','ADMIN'); navigate('/AdminHome');
         } else {
             try {
                 const response = await axios.get(`http://localhost:8084/patient-details/patients/logins?username=${formData.username}&password=${formData.password}`);
@@ -56,10 +56,10 @@ const handleSubmit = async (e) => {
                 if (typeof response.data === "string" && response.data.trim().length > 0) {
                     Swal.fire('Login Successful', `Welcome, ${response.data}!`, 'success');
                     const username = 'johndoe1';  // Or get this value dynamically
-                    console.log("Setting username in localStorage:", formData.username);
-                    localStorage.setItem('username', formData.username); // Store username in localStorage
+                    console.log("Setting username in sessionStorage:", formData.username);
+                    sessionStorage.setItem('username', formData.username); // Store username in sessionStorage
 
-                    navigate("/UserAccount");  // Navigate to the profile p
+                      // Navigate to the profile p
 
                     navigate('/patient-interface');
                 } else {
@@ -83,7 +83,7 @@ const handleSubmit = async (e) => {
             <div className="navbar">
                 <div className="navbar-container">
                     <Link to="/" className="navbar-brand">
-                        <img src="C:/Picture1.png" alt="E Channel" className="navbar-logo" />
+                        <img src="/icon.svg" width="32" alt="" /> E Channel
                     </Link>
                     <div className="navbar-links">
                         <button onClick={() => navigate("/Register")} className="nav-btn1">Sign Up</button>
@@ -103,7 +103,7 @@ const handleSubmit = async (e) => {
 
                 <div className="right-section">
                     <form onSubmit={handleSubmit} className="login-form">
-                        <div className="form-grid">
+                        <small>Demo only. Use fictional details and a test password.</small><div className="form-grid">
                             <div className="form-column">
                                 <div className="input-group">
                                     <div className="login-info">

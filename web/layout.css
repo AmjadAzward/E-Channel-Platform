@@ -1,0 +1,383 @@
+body {
+  margin: 0;
+  background: white;
+  color: #252b38;
+  overflow-x: hidden;
+}
+.main-container {
+  display: block;
+  height: auto;
+}
+.top-section {
+  height: clamp(370px, 49vh, 520px);
+  background-color: #3589a5;
+}
+.top-section:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#10284970, transparent 40%, #13305540);
+}
+.top-section .navbar,
+.navbar-container,
+.navbar-container5,
+.visitnav,
+.login-page .navbar,
+.register-page .navbar {
+  position: relative;
+  inset: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+  width: 100%;
+  height: auto;
+  padding: 18px 5%;
+  background: white;
+  color: #26334e;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.top-section .navbar {
+  position: absolute;
+  top: 0;
+  background: transparent;
+}
+.nav-buttons,
+.navbar-links {
+  margin: 0 !important;
+  display: flex;
+  gap: 12px !important;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.navbar-brand,
+.logo,
+.visitnav a:first-child {
+  color: #153565;
+  font-weight: bold;
+  font-size: 23px;
+  margin: 0;
+  cursor: pointer;
+}
+.top-section .logo,
+.quote-container h2 {
+  color: white;
+  text-shadow: 0 2px 10px #153565;
+}
+.search-bar,
+.search-bar5 {
+  margin: 0 0 0 auto !important;
+  width: min(32vw, 390px);
+  background: #ffffffdf !important;
+  color: #25344c;
+  border: 1px solid #6583a6 !important;
+  border-radius: 28px;
+  padding: 10px 18px;
+}
+.nav-btn,
+.nav-btn1,
+.nav-btn2,
+.nav-btn5,
+.visitnav a:not(:first-child) {
+  margin: 0 !important;
+  padding: 10px 21px;
+  background: #007bff;
+  color: white;
+  width: auto;
+  border: none;
+  border-radius: 26px;
+  text-decoration: none;
+}
+.quote-container {
+  top: 54%;
+  margin: 0;
+}
+.bottom-section {
+  min-height: 180px;
+  padding: 38px 12px;
+}
+.bottom-section h2,
+.bottom-section p {
+  color: white;
+  margin: 5px;
+  font-size: 26px;
+}
+.bottom-section p {
+  font-size: 17px;
+}
+.main-container .container,
+.booking {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 30px;
+  width: min(94%, 1050px);
+  margin: 44px auto !important;
+}
+.container h2,
+.text-center,
+.main-content h2,
+.main-content h4 {
+  margin: 0 0 26px;
+  text-align: center;
+  color: #272f3e;
+  font-size: 28px;
+  font-weight: 600;
+}
+.card-text,
+.card-title,
+.main-content p {
+  color: #26334e;
+  margin: 0 0 12px;
+}
+.card {
+  height: 100%;
+  border-color: #dee4ed;
+}
+.login-page,
+.register-page {
+  position: static;
+  width: 100%;
+  margin: 0;
+  height: auto;
+}
+.login-page .navbar,
+.register-page .navbar,
+.navbar4 {
+  padding: 0;
+  width: 100%;
+}
+.register-container,
+.login-container {
+  width: min(90%, 1200px);
+  height: auto;
+  min-height: 550px;
+  margin: 28px auto;
+  align-items: center;
+  padding: 24px;
+}
+.left-section,
+.right-section {
+  min-width: 0;
+  padding: 15px;
+}
+.left-section p,
+.left-section h2 {
+  color: white;
+  margin: 14px 0;
+}
+.register-form,
+.login-form {
+  width: 100%;
+  margin: 0;
+  height: auto;
+  padding: 26px;
+  background: white;
+  border-radius: 8px;
+}
+.form-grid,
+.form-column,
+.last,
+.login-info {
+  height: auto;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+.form-grid {
+  margin: 14px 0;
+}
+.input-group {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 5px;
+  width: 100%;
+}
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #b2c5df;
+  border-radius: 5px !important;
+  margin: 0 !important;
+  height: 42px;
+}
+.error:not(.has-error) {
+  visibility: hidden;
+}
+.login-form .error.has-error {
+  visibility: visible;
+  color: #bd172b !important;
+}
+.login-link,
+.signup-link,
+.para,
+.para1 {
+  color: #284063;
+  margin: 10px 0;
+  text-align: center;
+}
+.submit-btn {
+  margin: 4px 0;
+  width: 100%;
+  background: #294873;
+}
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  background: #25292c;
+  width: 215px;
+  padding: 70px 0;
+  transform: translateX(-100%);
+  z-index: 1010;
+}
+.sidebar.open {
+  transform: none;
+}
+.sidebar ul {
+  padding: 0;
+  list-style: none;
+}
+.sidebar a {
+  color: white;
+  text-decoration: none;
+  display: block;
+  padding: 16px 24px;
+}
+.sidebar a:hover {
+  background: #404549;
+}
+.sidebar-toggle-btn {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  font-size: 25px;
+  cursor: pointer;
+  z-index: 1020;
+  color: white;
+  background: #25292c;
+  border-radius: 4px;
+  padding: 1px 10px;
+}
+.close-sidebar-btn {
+  display: none;
+}
+.main-content {
+  padding: 22px 4%;
+}
+.main-content.shifted {
+  margin-left: 215px;
+}
+.bg-blue-600 .navbar-container {
+  padding: 0 0 0 55px;
+}
+.booking {
+  max-width: 670px;
+}
+.visitnav a:first-child {
+  text-decoration: none;
+  margin-right: auto;
+}
+footer {
+  text-align: center;
+  color: #566582;
+  padding: 24px;
+  font-size: 14px;
+}
+@media (max-width: 950px) {
+  .nav-buttons,
+  .navbar-links {
+    gap: 6px !important;
+  }
+  .nav-btn,
+  .nav-btn1,
+  .nav-btn2,
+  .nav-btn5,
+  .visitnav a:not(:first-child) {
+    font-size: 14px;
+    padding: 8px 13px;
+  }
+  .search-bar,
+  .search-bar5 {
+    order: 3;
+    width: 100%;
+  }
+  .top-section .nav-buttons:has(select) {
+    width: 100%;
+  }
+  .quote-container {
+    top: 60%;
+  }
+  .register-container,
+  .login-container {
+    flex-direction: column;
+    padding: 12px;
+    width: 95%;
+  }
+  .right-section {
+    width: 100%;
+    padding: 0;
+  }
+  .main-content.shifted {
+    margin-left: 0;
+  }
+  .navbar-brand {
+    font-size: 16px;
+  }
+  .navbar-brand img {
+    width: 24px;
+  }
+}
+@media (max-width: 650px) {
+  .form-grid {
+    display: block;
+  }
+  .main-container .container {
+    padding: 20px;
+  }
+  .form-select {
+    margin-bottom: 8px;
+  }
+  .register-form,
+  .login-form {
+    padding: 16px;
+  }
+  .bottom-section h2,
+  .quote-container h2 {
+    font-size: 23px !important;
+  }
+  .navbar-container,
+  .navbar-container5 {
+    padding: 15px 3%;
+    gap: 5px;
+  }
+  .nav-buttons {
+    justify-content: center;
+  }
+  .visitnav {
+    justify-content: center;
+  }
+  .visitnav a:first-child {
+    width: 100%;
+    text-align: center;
+  }
+}
+@media (min-width: 761px) {
+  #root:has(.sidebar.open) .bg-blue-600 .navbar-container {
+    padding-left: 220px;
+  }
+  #root:has(.sidebar.open) footer {
+    margin-left: 215px;
+  }
+}
+@media (max-width: 760px) {
+  .bg-blue-600 .navbar-brand {
+    display: none;
+  }
+  .bg-blue-600 .navbar-container {
+    justify-content: flex-end;
+  }
+  .top-section .navbar {
+    align-items: center;
+  }
+}

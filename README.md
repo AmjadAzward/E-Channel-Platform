@@ -14,15 +14,20 @@
 
 </div>
 
-## Booking demo
+## Try APELLO
 
-Choose a specialty and a date in the next seven days. Select a time and click **Book visit**. The visit appears under **My appointments**, where you can cancel it to reopen the time slot.
+Browse the doctor directory by specialization or name. Sign in to book a time, check availability, or manage appointments.
 
-The Vercel demo uses sample doctors and saves visits in the current browser. It makes no real reservations.
+| Demo role | Username | Password |
+| --- | --- | --- |
+| Patient | `patient` | `patient123` |
+| Administrator | `ADMIN` | `ADMIN123` |
 
-## Original platform
+Use fictional details only. The demo keeps records in the current browser tab. It makes no real reservations and provides no production access controls.
 
-The [original source](E%20Channel%20Platform/) contains React components and Java Spring Boot services backed by MySQL. The React project is missing its entry point, package manifest, and some imported files. The standalone [demo](web/) uses HTML, CSS, and JavaScript and runs independently of those services.
+## Platform
+
+The live build uses the [React components](E%20Channel%20Platform/) with React Router and Bootstrap. The [web directory](web/) supplies the application entry point, responsive layout, scheduling screens, and browser-based sample data. The repository also includes Spring Boot services for MySQL. They run separately from the Vercel demo.
 
 | Area | Original features |
 | --- | --- |
@@ -36,18 +41,20 @@ These images show the original application.
 
 ![Doctor search on the patient home page](Images/IMG-20250619-WA0030.jpg)
 
-| Patient registration | Admin panel for adding a doctor |
+| Patient registration | Admin panel for adding a patient |
 | :---: | :---: |
-| ![Registration form](Images/IMG-20250619-WA0031.jpg) | ![Doctor profile form](Images/IMG-20250619-WA0032.jpg) |
+| ![Registration form](Images/IMG-20250619-WA0031.jpg) | ![Patient registration form](Images/IMG-20250619-WA0032.jpg) |
 
 ## Run locally
 
-With Python 3 installed, run the following commands.
+Install Node.js and npm, then build the same files Vercel serves.
 
 ```sh
 git clone https://github.com/AmjadAzward/E-Channel-Platform.git
 cd E-Channel-Platform
-python3 -m http.server 8000 --directory web
+npm ci
+npm run build
+npx serve -s dist
 ```
 
-Open [localhost on port 8000](http://localhost:8000). Vercel publishes the same `web/` directory from the `main` branch.
+Open the local URL printed by the server. Vercel builds the `main` branch and publishes `dist/`.

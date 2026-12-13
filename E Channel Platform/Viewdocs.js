@@ -156,7 +156,7 @@ const fetchDoctorNames = async (category = "") => {
                                 <h5 className="card-title">{doctor.name}</h5>
                                 <h6 className="card-subtitle mb-2 text-muted">{doctor.specialization}</h6>
                                 <p className="card-text">Contact: {doctor.contactNumber}</p>
-                                <button className="btn btn-primary" onClick={handleClick}>Book Appointment</button>
+                                <button className="btn btn-primary" onClick={() => navigate((sessionStorage.username==="ADMIN"?"/appointmentNav":"/NewAppointment")+"?doctor="+doctor.id)}>Book Appointment</button>
                             </div>
                         </div>
                     </div>

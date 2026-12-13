@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
-import "./DoctorList.css";
+
 import Swal from 'sweetalert2';
 
 const DoctorList = () => {
@@ -18,7 +18,7 @@ const DoctorList = () => {
     const [deleteDoctorId, setDeleteDoctorId] = useState(null);
     const specializations = ["Cardiologist", "Dermatologist", "Neurologist", "Pediatrician", "Orthopedic", "General Physician"];
 
-    const [isSidebarOpen, setIsSidebarOpen] = useState(false);  // For sidebar toggle
+    const [isSidebarOpen, setIsSidebarOpen] = useState(window.innerWidth > 760);  // For sidebar toggle
 
     useEffect(() => {
         fetchDoctors();

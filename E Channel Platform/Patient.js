@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
-import "./DoctorList.css";
+
 import Navbar from "./Navbar";
 import Swal from 'sweetalert2';
-import ScheduleNav from "./schedulenav";
 
 
 
@@ -28,7 +27,7 @@ const PatientList = () => {
     const [deletePatientId, setDeletePatientId] = useState(null);
     const genders = ["Male", "Female", "Other"];
 
-    const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+    const [isSidebarOpen, setIsSidebarOpen] = useState(window.innerWidth > 760);
 
     useEffect(() => {
         fetchPatients();
