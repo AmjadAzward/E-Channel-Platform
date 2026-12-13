@@ -8,7 +8,7 @@ import {
   useLocation,
 } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
-import "./data";
+import { initialize } from "./data";
 import Home from "../E Channel Platform/LoginPage";
 import Login from "../E Channel Platform/Login";
 import Register from "../E Channel Platform/Register";
@@ -49,15 +49,26 @@ function App() {
         ))}
       </Routes>
       <footer>
-        APELLO demo · Fictional data only · No real bookings ·{" "}
-        <Link to="/login">Login</Link> as patient / patient123 or ADMIN /
-        ADMIN123
+        APELLO {LOCAL_SERVICES ? "local services" : "demo"} · Fictional data
+        only · No real bookings · <Link to="/login">Login</Link> as patient /
+        patient123 or ADMIN / ADMIN123
       </footer>
     </>
   );
 }
-createRoot(document.getElementById("root")).render(
-  <BrowserRouter>
-    <App />
-  </BrowserRouter>,
-);
+const root = createRoot(document.getElementById("root"));
+initialize()
+  .then(() =>
+    root.render(
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>,
+    ),
+  )
+  .catch(() =>
+    root.render(
+      <main className="container my-5">
+        Local services are starting. Refresh when ports 8083–8085 are ready.
+      </main>,
+    ),
+  );

@@ -1,57 +1,29 @@
+import { examples, seed } from "./fixtures.mjs";
+import { request, load, persist } from "./local.mjs";
 import axios from "axios";
-export const db = JSON.parse(sessionStorage.getItem("apello")) || {
-  doctors: [
-    "Cardiologist",
-    "Dermatologist",
-    "Neurologist",
-    "Pediatrician",
-    "Orthopedic",
-    "General Physician",
-  ].map((specialization, i) => ({
-    id: i + 1,
-    name: [
-      "Dr. Maya Perera",
-      "Dr. Ravi Fernando",
-      "Dr. Sara Silva",
-      "Dr. Arun Kumar",
-      "Dr. Sam Ali",
-      "Dr. Anu De Silva",
-    ][i],
-    specialization,
-    contactNumber: "000000000" + i,
-  })),
-  patients: [
-    {
-      id: 1,
-      name: "Alex Silva",
-      username: "patient",
-      age: 30,
-      gender: "Male",
-      email: "alex@example.com",
-      contactNumber: "0000000010",
-    },
-  ],
-  visits: [],
-  slots: [],
-};
+export const db =
+  (!LOCAL_SERVICES && JSON.parse(sessionStorage.getItem("apello"))) || examples;
 export function save() {
-  sessionStorage.setItem("apello", JSON.stringify(db));
+  if (!LOCAL_SERVICES) sessionStorage.setItem("apello", JSON.stringify(db));
 }
-export function seed(id) {
-  for (let i = 1; i <= 7; i++) {
-    const day = new Date();
-    day.setDate(day.getDate() + i);
-    for (const time of ["09:00", "11:30", "14:00"])
-      db.slots.push({
-        doctorId: id,
-        date: day.toLocaleDateString("sv-SE"),
-        time,
-      });
-  }
-}
-if (!sessionStorage.apello) {
-  db.doctors.forEach((d) => seed(d.id));
+if (!LOCAL_SERVICES && !sessionStorage.apello) {
+  db.doctors.forEach((d) => seed(db, d.id));
   save();
+}
+export async function initialize() {
+  if (!LOCAL_SERVICES) return;
+  await load(db);
+}
+export async function writeBooking(schedule, row, method) {
+  if (!LOCAL_SERVICES) return true;
+  try {
+    const result = await persist(schedule, row, method);
+    if (method === "POST") row.id = result.id;
+    return true;
+  } catch {
+    alert("Unable to save this change. Check the local appointment service.");
+    return false;
+  }
 }
 async function digest(value) {
   return Array.from(
@@ -67,6 +39,19 @@ async function respond(config) {
       .split("/")
       .map(decodeURIComponent);
   const q = { ...Object.fromEntries(url.searchParams), ...config.params };
+  if (LOCAL_SERVICES) {
+    if (action === "logins")
+      return request(url.origin + url.pathname, "POST", q);
+    if (config.method !== "get") {
+      await request(
+        url.href,
+        config.method.toUpperCase(),
+        config.data ? JSON.parse(config.data) : undefined,
+      );
+      await load(db);
+      return true;
+    }
+  }
   if (resource === "id-by-contact")
     return db.patients.find((p) => p.contactNumber === action)?.id;
   const rows = db[resource];
@@ -83,7 +68,7 @@ async function respond(config) {
       if (password) row.hash = await digest(password);
       if (index < 0) {
         rows.push(row);
-        if (resource === "doctors") seed(id);
+        if (resource === "doctors") seed(db, id);
       } else rows[index] = row;
     }
     save();

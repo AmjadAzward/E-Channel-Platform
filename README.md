@@ -47,14 +47,27 @@ These images show the original application.
 
 ## Run locally
 
-Install Node.js and npm, then build the same files Vercel serves.
+Use Node.js 20 or newer, JDK 17, and Bash. The included Maven wrappers download the Java dependencies on first launch.
 
 ```sh
 git clone https://github.com/AmjadAzward/E-Channel-Platform.git
 cd E-Channel-Platform
 npm ci
-npm run build
-npx serve -s dist
+npm start
 ```
 
-Open the local URL printed by the server. Vercel builds the `main` branch and publishes `dist/`.
+Open [APELLO on localhost](http://localhost:3000) once the services are ready. The local build connects to Spring Boot and stores fictional records in separate H2 files under `.local/`. The launcher overrides the MySQL settings for this run. Use the demo accounts above and avoid entering real passwords or patient information.
+
+| Local service | Port | Path |
+| --- | --- | --- |
+| React | 3000 | `/` |
+| Doctors | 8083 | `/doc-details/doctors` |
+| Patients | 8084 | `/patient-details/patients` |
+| Appointments and schedules | 8085 | `/appointment-details/appointments` |
+| Earlier standalone patient service | 8081 | `/rest-app/patients` |
+
+The React app uses ports 8083–8085. Each Java service writes a log under `.local/` named after its port. Press Ctrl+C to stop the stack.
+
+## Vercel
+
+Vercel builds `main` with `npm run build` and publishes `dist/`. The public demo uses browser storage and has no access to your local databases.

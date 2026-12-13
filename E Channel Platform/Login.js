@@ -48,7 +48,7 @@ const handleSubmit = async (e) => {
             sessionStorage.setItem('username','ADMIN'); navigate('/AdminHome');
         } else {
             try {
-                const response = await axios.get(`http://localhost:8084/patient-details/patients/logins?username=${formData.username}&password=${formData.password}`);
+                const response = await axios.get(`http://localhost:8084/patient-details/patients/logins?username=${encodeURIComponent(formData.username)}&password=${encodeURIComponent(formData.password)}`);
                 
                 console.log("API Response:", response.data); // Debugging
 

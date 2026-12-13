@@ -2,7 +2,8 @@
   "name": "e-channel-platform",
   "version": "1.0.0",
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "start": "bash scripts/start.sh"
   },
   "repository": {
     "type": "git",

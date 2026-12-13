@@ -74,6 +74,12 @@ public class PatientController {
         return patientService.isContactExist(contact);
     }
 
+    @PostMapping("/patients/logins")
+    public ResponseEntity<String> login(@RequestBody Patient credentials) {
+        String name = patientService.getUserName(credentials.getUsername(), credentials.getPassword());
+        return ResponseEntity.ok("false".equals(name) ? "" : name);
+    }
+
     @GetMapping(value = "/patients/logins", params = {"username", "password"})
     public String getUserName(@RequestParam String username, @RequestParam String password) {
         return patientService.getUserName(username, password);

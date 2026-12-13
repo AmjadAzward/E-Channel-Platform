@@ -67,7 +67,9 @@ public class PatientService {
             existingPat.setContactNumber(patient.getContactNumber()); // Update contact
             existingPat.setUsername(patient.getUsername()); // Update username
             existingPat.setEmail(patient.getEmail()); // Update email
-            existingPat.setPassword(patient.getPassword()); // Update password
+            if (patient.getPassword() != null && !patient.getPassword().isBlank()) {
+                existingPat.setPassword(patient.getPassword());
+            }
             patientRepository.save(existingPat); // Save the updated entity
             return existingPat;
         }

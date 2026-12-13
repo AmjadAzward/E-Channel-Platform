@@ -29,6 +29,11 @@ public class AppointmentController {
         return appointmentService.createAppointment(appointment);
     }
 
+    @DeleteMapping("/appointments/{id}")
+    public void cancel(@PathVariable int id) {
+        appointmentService.cancel(id);
+    }
+
     @PutMapping(path = "/appointments/{id}")
     public Appointment updateAppointment(@PathVariable int id, @RequestBody Appointment appointment){
         return appointmentService.updateAppointment(id,appointment);

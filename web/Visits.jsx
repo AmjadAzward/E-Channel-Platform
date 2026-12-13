@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { db, save } from "./data";
+import { db, save, writeBooking } from "./data";
 const same = (a, b) =>
   a.doctorId === b.doctorId && a.date === b.date && a.time === b.time;
 function Select({ label, items, value, onChange }) {
@@ -56,12 +56,14 @@ export default function Visits() {
     (s) => !db.visits.some((v) => v !== edit && same(v, s)),
   );
   const options = available.filter((s) => s.doctorId === doctor?.id);
-  function submit(e) {
+  async function submit(e) {
     e.preventDefault();
     const slot = { doctorId: doctor.id, date, time };
     if (schedule) {
       if (db.slots.some((s) => same(s, slot)))
         return alert("This slot already exists.");
+      slot.doctorName = doctor.name;
+      if (!(await writeBooking(true, slot, "POST"))) return;
       db.slots.push(slot);
     } else {
       if (!patient || !options.some((s) => same(s, slot))) return;
@@ -71,6 +73,8 @@ export default function Visits() {
         patientName: patient.name,
         doctorName: name,
       };
+      if (edit) visit.id = edit.id;
+      if (!(await writeBooking(false, visit, edit ? "PUT" : "POST"))) return;
       if (edit) Object.assign(edit, visit);
       else db.visits.push(visit);
     }
@@ -311,8 +315,12 @@ export default function Visits() {
                               <button
                                 className="btn btn-danger btn-sm"
                                 disabled={schedule && !available.includes(r)}
-                                onClick={() => {
+                                onClick={async () => {
                                   if (!confirm("Remove this entry?")) return;
+                                  if (
+                                    !(await writeBooking(schedule, r, "DELETE"))
+                                  )
+                                    return;
                                   const list = schedule ? db.slots : db.visits;
                                   list.splice(list.indexOf(r), 1);
                                   update();

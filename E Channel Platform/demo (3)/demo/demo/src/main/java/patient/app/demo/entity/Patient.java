@@ -29,6 +29,7 @@ public class Patient {
     private String email;
 
     @Column(name = "password")
+    @com.fasterxml.jackson.annotation.JsonProperty(access = com.fasterxml.jackson.annotation.JsonProperty.Access.WRITE_ONLY)
     private String password;
 
     public int getId() {

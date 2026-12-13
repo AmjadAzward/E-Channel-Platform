@@ -37,6 +37,10 @@ public class AppointmentService {
         return appointmentRepository.save(appointment);
     }
 
+    public void cancel(int id) {
+        appointmentRepository.deleteById(id);
+    }
+
     public Appointment updateAppointment(int id, Appointment appointment){
         Optional<Appointment> appoin = appointmentRepository.findById(id);
         if(appoin.isPresent()){
