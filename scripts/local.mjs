@@ -29,7 +29,7 @@ if (!db.patients.length)
   });
 if (!db.doctors.length) {
   for (const doc of examples.doctors)
-    await request(services[0], "POST", { ...doc, id: 0 });
+    await request(services[0], "POST", { ...doc, id: null });
   await load(db);
 }
 if (!db.slots.length) {
