@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 220">
+<defs><linearGradient id="blue"><stop stop-color="#102859"/><stop offset=".65" stop-color="#204cc5"/><stop offset="1" stop-color="#008b99"/></linearGradient></defs>
+<rect width="1080" height="220" rx="20" fill="url(#blue)"/>
+<g font-family="Arial,sans-serif" fill="white"><text x="60" y="105" font-size="62" font-weight="bold">E-Channel Platform</text><text x="64" y="159" font-size="26" fill="#a5f9ec">Doctor search and appointment booking</text></g>
+<circle cx="895" cy="110" r="94" fill="#ffffff15"/><path fill="none" stroke="#71ffda" stroke-width="8" stroke-linejoin="round" d="M710 112h110l18-32 21 66 29-108 33 143 25-69h134"/>
+</svg>

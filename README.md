@@ -1,170 +1,53 @@
-# E-Channel Platform
+<div align="center">
 
-The E-Channel Platform is a web-based appointment booking system that streamlines and digitizes the healthcare consultation process. Built with Spring Boot (Java) for the backend and React.js for the frontend, the platform enables patients to book, reschedule, or cancel medical appointments with available doctors. It connects patients, doctors, and administrative staff through a seamless digital workflow.
+![E-Channel Platform](Images/banner.svg)
 
-![E-Channel Screenshot](https://raw.githubusercontent.com/AmjadAzward/E-Channel-Platform/main/Images/IMG-20250619-WA0031.jpg)
+[![Live demo on Vercel](https://img.shields.io/badge/Live_demo-Vercel-111827?style=for-the-badge&logo=vercel)](https://e-channel-platform.vercel.app/)
+![React](https://img.shields.io/badge/React-0969A6?style=for-the-badge&logo=react&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-368526?style=for-the-badge&logo=springboot&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-006C86?style=for-the-badge&logo=mysql&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111111)
 
-![E-Channel Screenshot](https://raw.githubusercontent.com/AmjadAzward/E-Channel-Platform/main/Images/IMG-20250619-WA0030.jpg)
+**Find a doctor by specialty, choose a time, and manage upcoming visits.**
 
-![E-Channel Screenshot](https://raw.githubusercontent.com/AmjadAzward/E-Channel-Platform/main/Images/IMG-20250619-WA0032.jpg)
+[Try the demo](https://e-channel-platform.vercel.app/) · [Screenshots](#screenshots) · [Run locally](#run-locally)
 
+</div>
 
-## Tech Stack
+## Booking demo
 
-- **Backend**: Java Spring Boot (RESTful APIs)  
-- **Frontend**: React.js  
-- **Database**: MySQL
+Choose a specialty and a date in the next seven days. Select a time and click **Book visit**. The visit appears under **My appointments**, where you can cancel it to reopen the time slot.
 
-## Key Features
+The Vercel demo uses sample doctors and saves visits in the current browser. It makes no real reservations.
 
-- User registration and login (patients, doctors, admins)  
-- Doctor profile management  
-- Appointment scheduling and cancellations  
-- Role-based access (e.g., patient vs doctor views)  
-- Admin panel for managing users and appointments
+## Original platform
 
----
+The [original source](E%20Channel%20Platform/) contains React components and Java Spring Boot services backed by MySQL. The React project is missing its entry point, package manifest, and some imported files. The standalone [demo](web/) uses HTML, CSS, and JavaScript and runs independently of those services.
 
-## Development Environment Setup
+| Area | Original features |
+| --- | --- |
+| Patients | Registration, sign-in, and account management |
+| Appointments | Doctor search, scheduling, and cancellation |
+| Administration | Doctor profiles, patient records, and schedules |
 
-### 1. Required Software Installation
+## Screenshots
 
-| Tool               | Purpose                          | Download Link                                      |
-|--------------------|----------------------------------|---------------------------------------------------|
-| Java JDK 17+       | Backend runtime                  | https://adoptium.net/                             |
-| Maven 3.8+         | Java build tool                  | https://maven.apache.org/download.cgi             |
-| Node.js (v18+)     | React build and dev server       | https://nodejs.org/                               |
-| MySQL Server 8.0+  | Database server                  | https://dev.mysql.com/downloads/mysql/            |
-| MySQL Workbench    | GUI to manage MySQL DB           | https://dev.mysql.com/downloads/workbench/        |
-| Postman            | API testing tool                 | https://www.postman.com/downloads/                |
-| IntelliJ IDEA      | Java microservice IDE            | https://www.jetbrains.com/idea/download/          |
-| Visual Studio Code | React frontend IDE               | https://code.visualstudio.com/                    |
+These images show the original application.
 
----
+![Doctor search on the patient home page](Images/IMG-20250619-WA0030.jpg)
 
-### 2. MySQL Database Setup
+| Patient registration | Admin panel for adding a doctor |
+| :---: | :---: |
+| ![Registration form](Images/IMG-20250619-WA0031.jpg) | ![Doctor profile form](Images/IMG-20250619-WA0032.jpg) |
 
-1. Open MySQL Workbench  
-2. Create a new connection (e.g., root@localhost)  
-3. Run the following queries:
-   ```sql
-   CREATE DATABASE echannel_patient;
-   CREATE DATABASE echannel_appointments;
-   CREATE DATABASE echannel_doctors;
-   ```
-4. Note your MySQL username and password for backend configuration
+## Run locally
 
----
+With Python 3 installed, run the following commands.
 
-## Backend Setup (Microservices with IntelliJ)
-
-The backend consists of three microservices:
-
-| Service             | Description                           | Port   |
-|---------------------|---------------------------------------|--------|
-| patient-service     | Manages patient registration and login| 8081   |
-| appointment-service | Handles appointment operations        | 8082   |
-| doctor-service      | Manages doctor profiles               | 8083   |
-
-### 1. Extract and Open Each Service
-
-1. Unzip and extract each ZIP to its own folder:
-   - `/patient-service`
-   - `/appointment-service`
-   - `/doctor-service`
-2. Open IntelliJ IDEA three times (once for each service):
-   - File > Open > Select a folder > Open in New Window
-
-### 2. Configure `application.properties` in Each Service
-
-**patient-service**:
-```
-server.port=8081
-spring.datasource.url=jdbc:mysql://localhost:3306/echannel_patient
-spring.datasource.username=root
-spring.datasource.password=yourpassword
+```sh
+git clone https://github.com/AmjadAzward/E-Channel-Platform.git
+cd E-Channel-Platform
+python3 -m http.server 8000 --directory web
 ```
 
-**appointment-service**:
-```
-server.port=8082
-spring.datasource.url=jdbc:mysql://localhost:3306/echannel_appointments
-spring.datasource.username=root
-spring.datasource.password=yourpassword
-```
-
-**doctor-service**:
-```
-server.port=8083
-spring.datasource.url=jdbc:mysql://localhost:3306/echannel_doctors
-spring.datasource.username=root
-spring.datasource.password=yourpassword
-```
-
-### 3. Build and Run
-
-In IntelliJ:
-- Right-click the main class (e.g., `PatientServiceApplication.java`)
-- Click **Run**
-
-Verify services run on:
-- http://localhost:8081 (patient-service)
-- http://localhost:8082 (appointment-service)
-- http://localhost:8083 (doctor-service)
-
----
-
-## Frontend Setup (React.js with VS Code)
-
-1. Open the `/frontend` folder in Visual Studio Code  
-2. Run:
-   ```bash
-   npm install
-   ```
-3. Create a `.env` file in the `/frontend` directory:
-   ```env
-   REACT_APP_PATIENT_API=http://localhost:8081/api
-   REACT_APP_APPOINTMENT_API=http://localhost:8082/api
-   REACT_APP_DOCTOR_API=http://localhost:8083/api
-   ```
-4. Start the frontend application:
-   ```bash
-   npm start
-   ```
-
-React app will run on:
-- http://localhost:3000
-
----
-
-## API Testing (Using Postman)
-
-1. Open Postman and create a collection named **E-Channel APIs**  
-2. Example endpoints:
-
-| Method | URL                                              | Description                   |
-|--------|--------------------------------------------------|-------------------------------|
-| POST   | http://localhost:8081/api/patient/login          | Patient login                 |
-| POST   | http://localhost:8081/api/patient/register       | Patient registration          |
-| POST   | http://localhost:8082/api/appointments           | Create appointment            |
-| GET    | http://localhost:8082/api/appointments           | Get all appointments          |
-| GET    | http://localhost:8083/api/doctors                | Get all doctor profiles       |
-
-3. Add the following headers:
-```
-Content-Type: application/json
-```
-
-4. For authorized routes, add:
-```
-Authorization: Bearer <your_token_here>
-```
-
----
-
-## Final Notes
-
-- Ensure MySQL server is running before launching backend services.
-- All microservices should be started separately in different IntelliJ windows.
-- The React app interacts with the microservices through the base URLs defined in the `.env` file.
-- Test and validate all endpoints using Postman.
+Open [localhost on port 8000](http://localhost:8000). Vercel publishes the same `web/` directory from the `main` branch.
